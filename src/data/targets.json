@@ -1,0 +1,26 @@
+{
+  "pacific-audit-group": {
+    "firmName": "Pacific Regional Audit LLP",
+    "recipientFirstName": "David",
+    "singleAuditCount": 34,
+    "totalFederalSpend": "$148.2M",
+    "priorFindingsCount": 11,
+    "cycleDeadline": "March 31, 2027"
+  },
+  "rainier-cpas-llp": {
+    "firmName": "Rainier Valley CPAs & Advisors LLP",
+    "recipientFirstName": "Margaret",
+    "singleAuditCount": 52,
+    "totalFederalSpend": "$214.6M",
+    "priorFindingsCount": 16,
+    "cycleDeadline": "March 31, 2027"
+  },
+  "cascade-nonprofit-advisors": {
+    "firmName": "Cascade Nonprofit Assurance PC",
+    "recipientFirstName": "Robert",
+    "singleAuditCount": 21,
+    "totalFederalSpend": "$79.4M",
+    "priorFindingsCount": 6,
+    "cycleDeadline": "June 30, 2027"
+  }
+}
