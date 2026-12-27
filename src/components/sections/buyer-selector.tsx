@@ -87,7 +87,7 @@ export function BuyerSelector() {
           <div
             role="tablist"
             aria-label="Select your role"
-            className="flex flex-wrap gap-6 border-b border-slate-700"
+            className="flex flex-nowrap gap-5 overflow-x-auto border-b border-slate-700 sm:gap-6"
           >
             {personas.map((persona) => {
               const isSelected = persona.id === activeId;
@@ -99,7 +99,7 @@ export function BuyerSelector() {
                   aria-selected={isSelected}
                   onClick={() => setActiveId(persona.id)}
                   className={cn(
-                    "btn-press relative pb-3 text-[14px] font-medium transition-colors",
+                    "btn-press relative shrink-0 whitespace-nowrap pb-3 text-[13.5px] font-medium transition-colors sm:text-[14px]",
                     isSelected ? "text-surface" : "text-slate-400 hover:text-slate-200"
                   )}
                 >
@@ -137,7 +137,7 @@ export function BuyerSelector() {
                     variant="sand"
                     size="md"
                     onClick={handleCta}
-                    className="font-sans tracking-normal"
+                    className="w-full whitespace-normal text-center font-sans tracking-normal sm:w-auto sm:whitespace-nowrap"
                   >
                     <span className="inline-flex items-center gap-2">
                       Request sample for {current.label}

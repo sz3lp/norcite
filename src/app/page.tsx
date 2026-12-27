@@ -22,12 +22,12 @@ export default function HomePage() {
 
       <main>
         {/* Poster-scale hero over cobalt kinetic vector field */}
-        <section className="relative overflow-hidden border-b border-border pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
-          <VectorTickField />
+        <section className="relative overflow-hidden border-b border-border pb-20 pt-10 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
+          <VectorTickField className="opacity-45 sm:opacity-100" />
           <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-            <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-5">
-                <h1 className="text-[clamp(2.9rem,5.4vw,4.55rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy">
+                <h1 className="text-[clamp(2.65rem,5.4vw,4.55rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy">
                   2 CFR 200.
                   <br />
                   Checked
@@ -36,15 +36,15 @@ export default function HomePage() {
                   <br />
                   fieldwork.
                 </h1>
-                <p className="mt-6 max-w-sm text-[16px] leading-[1.55] text-slate">
+                <p className="mt-5 max-w-sm text-[15.5px] leading-[1.55] text-slate sm:mt-6 sm:text-[16px]">
                   Full-population GL-to-NOA testing and CPA-reviewed pre-audit binders delivered in 48 hours.
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <ButtonLink
                     href="#intake"
                     variant="primary"
                     size="md"
-                    className="bg-cobalt border-cobalt hover:bg-cobalt-dark hover:border-cobalt-dark font-sans text-[14px] tracking-normal"
+                    className="w-full bg-cobalt border-cobalt hover:bg-cobalt-dark hover:border-cobalt-dark font-sans text-[14px] tracking-normal sm:w-auto"
                   >
                     Send one anonymized award
                   </ButtonLink>
@@ -52,14 +52,18 @@ export default function HomePage() {
                     href="#sample"
                     variant="outline"
                     size="md"
-                    className="font-sans text-[14px] tracking-normal"
+                    className="w-full bg-surface font-sans text-[14px] tracking-normal sm:w-auto"
                   >
                     Inspect output
                   </ButtonLink>
                 </div>
-                <p className="mt-6 font-mono text-[11.5px] text-muted">
-                  48-hour delivery &nbsp;/&nbsp; 7-day deletion &nbsp;/&nbsp; Non-attest
-                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-muted sm:text-[11.5px]">
+                  <span className="whitespace-nowrap">48-hour delivery</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="whitespace-nowrap">7-day deletion</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="whitespace-nowrap">Non-attest</span>
+                </div>
               </div>
 
               <div className="lg:col-span-7">
