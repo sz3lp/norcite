@@ -24,39 +24,42 @@ const personas: PersonaSpec[] = [
     outcome:
       "Absorb 15 to 75 Single Audits ahead of March 31, June 30, and September 30 deadlines without hiring seasonal senior managers.",
     workflow: [
-      "Upload anonymized client GL CSVs and NOA PDFs through a one-time drop link",
-      "Deterministic Python engine tests 100% of rows against locked award clauses",
-      "Independent specialist completes QA review before binder delivery in 48 hours",
+      "Drop anonymized client GL CSVs and NOA PDFs through a one-time encrypted link",
+      "Python tests 100% of rows against locked award clauses",
+      "Independent Single Audit specialist completes QA review before 48-hour handoff",
     ],
-    deliverable: "White-label exception register, verbatim NOA citations, and 6-tab PBC workbook ready for your workpaper binder.",
+    deliverable:
+      "White-label exception register, verbatim NOA page citations, and 6-tab PBC workbook ready for your workpaper binder.",
     trackValue: "White-Label CPA Firm Capacity",
   },
   {
     id: "fractional",
     label: "Fractional CFO Groups",
-    focus: "Standardizing audit readiness across a multi-client federally funded portfolio.",
+    focus: "Consistent audit readiness across federally funded client rosters.",
     outcome:
-      "Deliver repeatable pre-audit binders across every nonprofit client without adding annual software seats or manual review overhead.",
+      "Deliver repeatable pre-audit binders across clients without annual software seats or extra senior review hours.",
     workflow: [
-      "Submit client exports across QuickBooks, Sage Intacct, and NetSuite in batches",
+      "Send exports from QuickBooks, Sage Intacct, and NetSuite in batches",
       "Screen for 10%+ budget drift, $10,000 equipment thresholds, and $30,000 FFATA gaps",
-      "Hand controllers clear reclassification journal entries before external auditors arrive",
+      "Give controllers draft adjusting journal entries before auditors arrive",
     ],
-    deliverable: "Per-entity readiness memo, budget variance schedule, and proposed adjusting journal entries.",
+    deliverable:
+      "Per-entity readiness memo, budget variance schedule, and proposed reclassification entries.",
     trackValue: "Fractional CFO Wholesale Partner",
   },
   {
     id: "nonprofit",
     label: "Nonprofit CFOs",
-    focus: "Avoiding public Single Audit findings and protecting ongoing federal funding.",
+    focus: "Avoiding public Single Audit findings and protecting federal funding.",
     outcome:
-      "Identify and correct unallowable costs, out-of-period charges, and SEFA mismatches before external fieldwork begins.",
+      "Find unallowable costs, out-of-period charges, and SEFA mismatches while there is still time to fix the ledger.",
     workflow: [
       "Send your active Notice of Award PDF and anonymized General Ledger CSV",
-      "Receive a full-population check across every award rule and compliance threshold",
-      "Resolve flagged items internally and document remediation for your audit committee",
+      "Every rule and compliance threshold is checked across the full ledger",
+      "Document remediation for your audit committee before external fieldwork starts",
     ],
-    deliverable: "Executive risk summary, draft adjusting entries, and board-ready remediation checklist.",
+    deliverable:
+      "Risk summary memo, draft adjusting entries, and remediation checklist.",
     trackValue: "Single-Entity Pre-Audit Readiness Sprint",
   },
 ];
@@ -75,50 +78,46 @@ export function BuyerSelector() {
   };
 
   return (
-    <section className="border-t border-border bg-surface py-20 lg:py-24">
+    <section className="diag-top bg-navy pb-24 text-slate-200 lg:pb-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <h2 className="text-[clamp(1.75rem,2.8vw,2.35rem)] font-medium leading-[1.12] tracking-[-0.025em] text-navy">
-            Built for three distinct audit stakeholders.
+          <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-surface">
+            How it fits your firm.
           </h2>
-          <p className="max-w-md text-[14px] text-slate">
-            Select your role to see the exact workflow, risk focus, and pre-audit deliverable.
-          </p>
+          <div
+            role="tablist"
+            aria-label="Select your role"
+            className="flex flex-wrap gap-6 border-b border-slate-700"
+          >
+            {personas.map((persona) => {
+              const isSelected = persona.id === activeId;
+              return (
+                <button
+                  key={persona.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveId(persona.id)}
+                  className={cn(
+                    "btn-press relative pb-3 text-[14px] font-medium transition-colors",
+                    isSelected ? "text-surface" : "text-slate-400 hover:text-slate-200"
+                  )}
+                >
+                  {persona.label}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="buyer-selector-rule"
+                      transition={{ type: "spring", stiffness: 400, damping: 38, mass: 0.8 }}
+                      className="absolute inset-x-0 -bottom-px h-[2px] bg-cobalt"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Select your role"
-          className="mt-10 flex flex-wrap gap-6 border-b border-border"
-        >
-          {personas.map((persona) => {
-            const isSelected = persona.id === activeId;
-            return (
-              <button
-                key={persona.id}
-                role="tab"
-                type="button"
-                aria-selected={isSelected}
-                onClick={() => setActiveId(persona.id)}
-                className={cn(
-                  "btn-press relative pb-3.5 text-[14px] font-medium transition-colors",
-                  isSelected ? "text-navy" : "text-muted hover:text-navy"
-                )}
-              >
-                {persona.label}
-                {isSelected && (
-                  <motion.span
-                    layoutId="buyer-selector-rule"
-                    transition={{ type: "spring", stiffness: 400, damping: 38, mass: 0.8 }}
-                    className="absolute inset-x-0 -bottom-px h-[2px] bg-navy"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 min-h-[220px]">
+        <div className="mt-10 min-h-[210px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -129,12 +128,13 @@ export function BuyerSelector() {
               className="grid gap-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
-                <p className="text-[12px] font-medium text-muted">Primary priority</p>
-                <p className="mt-1.5 text-[14px] font-medium text-navy">{current.focus}</p>
-                <p className="mt-4 text-[15px] leading-relaxed text-slate">{current.outcome}</p>
-                <div className="mt-6">
+                <p className="text-[14px] font-medium text-blue-300">{current.focus}</p>
+                <p className="mt-4 text-[16px] leading-relaxed text-slate-200">
+                  {current.outcome}
+                </p>
+                <div className="mt-7">
                   <Button
-                    variant="outline"
+                    variant="sand"
                     size="md"
                     onClick={handleCta}
                     className="font-sans tracking-normal"
@@ -148,20 +148,18 @@ export function BuyerSelector() {
               </div>
 
               <div className="space-y-6 lg:col-span-6 lg:col-start-7">
-                <ul className="space-y-3 border-l border-border pl-6 text-[14px] text-slate">
+                <ul className="space-y-3 border-l-2 border-cobalt pl-6 text-[14px] text-slate-200">
                   {current.workflow.map((step) => (
                     <li key={step} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-verified" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                       <span>{step}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="border-t border-border pt-4">
-                  <p className="text-[12px] font-medium text-muted">Deliverable received</p>
-                  <p className="mt-1 text-[14px] leading-relaxed text-navy">
-                    {current.deliverable}
-                  </p>
-                </div>
+                <p className="border-t border-slate-700 pt-4 text-[14px] leading-relaxed text-slate-300">
+                  <span className="font-medium text-surface">Deliverable: </span>
+                  {current.deliverable}
+                </p>
               </div>
             </motion.div>
           </AnimatePresence>

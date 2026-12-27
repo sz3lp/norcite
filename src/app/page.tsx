@@ -17,53 +17,49 @@ import { FaqAccordion } from "@/components/sections/faq-accordion";
 export default function HomePage() {
   return (
     <div className="relative min-h-screen text-navy">
-      {/* Global scroll- and cursor-reactive WebGL alabaster/limestone canvas */}
       <ShaderPaperBg />
       <SiteHeader />
 
       <main>
-        <section className="relative overflow-hidden border-b border-border/80 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+        {/* Poster-scale hero over cobalt kinetic vector field */}
+        <section className="relative overflow-hidden border-b border-border pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
           <VectorTickField />
           <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
               <div className="lg:col-span-5">
-                <h1 className="text-[clamp(2.35rem,4.1vw,3.65rem)] font-medium leading-[1.04] tracking-[-0.035em] text-navy">
-                  Clear 2 CFR 200 questioned-cost exposure before fieldwork begins.
+                <h1 className="text-[clamp(2.9rem,5.4vw,4.55rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-navy">
+                  2 CFR 200.
+                  <br />
+                  Checked
+                  <br />
+                  <span className="text-cobalt">before</span>
+                  <br />
+                  fieldwork.
                 </h1>
-                <p className="mt-5 max-w-md text-[16px] leading-[1.55] text-slate">
-                  Deterministic GL-to-NOA verification and CPA-reviewed pre-audit binders in 48 hours.
+                <p className="mt-6 max-w-sm text-[16px] leading-[1.55] text-slate">
+                  Full-population GL-to-NOA testing and CPA-reviewed pre-audit binders delivered in 48 hours.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <ButtonLink
                     href="#intake"
                     variant="primary"
                     size="md"
-                    className="font-sans text-[14px] tracking-normal"
+                    className="bg-cobalt border-cobalt hover:bg-cobalt-dark hover:border-cobalt-dark font-sans text-[14px] tracking-normal"
                   >
-                    Request a sample scan
+                    Send one anonymized award
                   </ButtonLink>
                   <ButtonLink
                     href="#sample"
-                    variant="sand"
+                    variant="outline"
                     size="md"
                     className="font-sans text-[14px] tracking-normal"
                   >
-                    See redacted output
+                    Inspect output
                   </ButtonLink>
                 </div>
-
-                {/* 3 scannable trust pills echoing Workiva rhythm */}
-                <div className="mt-7 flex flex-wrap items-center gap-2 text-[12px] text-slate">
-                  <span className="rounded-[2px] border border-border-strong bg-surface/85 px-2.5 py-1 font-medium text-navy">
-                    48-Hr Turnaround
-                  </span>
-                  <span className="rounded-[2px] border border-border-strong bg-surface/85 px-2.5 py-1 font-medium text-navy">
-                    Zero Data Retention (7-Day Purge)
-                  </span>
-                  <span className="rounded-[2px] border border-border-strong bg-surface/85 px-2.5 py-1 font-medium text-verified">
-                    AICPA-Independent Non-Attest
-                  </span>
-                </div>
+                <p className="mt-6 font-mono text-[11.5px] text-muted">
+                  48-hour delivery &nbsp;/&nbsp; 7-day deletion &nbsp;/&nbsp; Non-attest
+                </p>
               </div>
 
               <div className="lg:col-span-7">

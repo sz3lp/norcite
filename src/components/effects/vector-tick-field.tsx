@@ -110,11 +110,11 @@ export function VectorTickField({ className }: VectorTickFieldProps) {
           const len = baseLength + (maxLength - baseLength) * amt;
           const lineWidth = 1 + amt * 0.9;
 
-          // Interpolate muted warm gray -> institutional navy
-          const red = Math.round(92 + (17 - 92) * amt);
-          const green = Math.round(98 + (24 - 98) * amt);
-          const blue = Math.round(112 + (39 - 112) * amt);
-          const alpha = (0.22 + amt * 0.58) * bottomFade;
+          // Interpolate muted warm gray -> Norcite cobalt (#2563EB)
+          const red = Math.round(108 + (37 - 108) * amt);
+          const green = Math.round(106 + (99 - 106) * amt);
+          const blue = Math.round(98 + (235 - 98) * amt);
+          const alpha = (0.24 + amt * 0.68) * bottomFade;
 
           ctx.save();
           ctx.translate(x, y);

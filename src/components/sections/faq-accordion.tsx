@@ -14,16 +14,16 @@ export function FaqAccordion() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 className="text-[clamp(1.75rem,2.6vw,2.2rem)] font-medium leading-[1.15] tracking-[-0.025em] text-navy">
-              Common questions
+            <h2 className="text-[clamp(1.9rem,3vw,2.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-navy">
+              Questions
             </h2>
             <p className="mt-3 text-[14px] leading-relaxed text-slate">
-              Details on AICPA independence, deterministic Python checks, and data deletion schedules ahead of fieldwork.
+              AICPA independence, deterministic Python checks, and data deletion.
             </p>
             <div className="mt-6">
               <ButtonLink
                 href="/#intake"
-                variant="sand"
+                variant="outline"
                 size="md"
                 className="font-sans tracking-normal"
               >

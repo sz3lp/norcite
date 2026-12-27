@@ -19,23 +19,22 @@ export function EngagementsAndIntake() {
 
   return (
     <>
-      <section id="engagements" className="scroll-mt-20 bg-surface py-24 lg:py-28">
+      <section id="engagements" className="diag-top scroll-mt-20 bg-surface pb-24 lg:pb-28">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] font-medium leading-[1.1] tracking-[-0.025em] text-navy lg:col-span-6">
-              Engagement structures built around Single Audit volume.
+            <h2 className="text-[clamp(2rem,3.4vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-navy lg:col-span-6">
+              Fixed per-award engagements.
             </h2>
             <p className="text-[14px] leading-relaxed text-slate lg:col-span-5 lg:col-start-8">
-              Fixed per-award pricing with no annual seat minimums. Every relationship begins with a complimentary 24-hour diagnostic on one anonymized award.
+              No annual seat minimums. Start with a complimentary 24-hour diagnostic on one anonymized award.
             </p>
           </div>
 
-          {/* Deliberately asymmetric layout: featured row above two side-by-side rows */}
           <div className="mt-12 space-y-6">
-            <article className="grid gap-8 rounded-[2px] bg-navy p-7 text-surface sm:p-10 lg:grid-cols-12 lg:items-start">
+            <article className="grid gap-8 border-l-4 border-cobalt bg-navy p-7 text-surface sm:p-10 lg:grid-cols-12 lg:items-start">
               <div className="lg:col-span-5">
-                <p className="text-[13px] text-slate-300">{engagementModels[0].audience}</p>
-                <h3 className="mt-2 text-[26px] font-medium leading-tight tracking-[-0.02em] text-surface">
+                <p className="font-mono text-[12px] text-blue-300">{engagementModels[0].audience}</p>
+                <h3 className="mt-2 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-surface">
                   {engagementModels[0].title}
                 </h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-slate-300">
@@ -66,13 +65,13 @@ export function EngagementsAndIntake() {
               {engagementModels.slice(1).map((model, idx) => (
                 <article
                   key={model.id}
-                  className={`flex flex-col justify-between rounded-[2px] border border-border bg-alabaster p-7 sm:p-8 ${
+                  className={`flex flex-col justify-between border border-border-strong bg-alabaster p-7 sm:p-8 ${
                     idx === 0 ? "md:col-span-7" : "md:col-span-5"
                   }`}
                 >
                   <div>
-                    <p className="text-[13px] text-muted">{model.audience}</p>
-                    <h3 className="mt-2 text-[22px] font-medium leading-snug tracking-[-0.015em] text-navy">
+                    <p className="font-mono text-[11.5px] text-muted">{model.audience}</p>
+                    <h3 className="mt-2 text-[22px] font-semibold leading-snug tracking-[-0.02em] text-navy">
                       {model.title}
                     </h3>
                     <p className="mt-2.5 text-[14px] leading-relaxed text-slate">
@@ -81,7 +80,7 @@ export function EngagementsAndIntake() {
                     <ul className="mt-6 space-y-2.5 border-t border-border pt-5 text-[13px] text-slate">
                       {model.deliverables.map((line) => (
                         <li key={line} className="flex items-start gap-2.5">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-verified" aria-hidden="true" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" aria-hidden="true" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -119,7 +118,7 @@ export function EngagementsAndIntake() {
             </div>
             <Link
               href="/security"
-              className="font-medium text-navy underline decoration-border-strong underline-offset-4 hover:decoration-navy"
+              className="font-medium text-cobalt underline decoration-cobalt/40 underline-offset-4 hover:decoration-cobalt"
             >
               Read security architecture
             </Link>
@@ -131,11 +130,11 @@ export function EngagementsAndIntake() {
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="text-[clamp(1.85rem,3vw,2.45rem)] font-medium leading-[1.1] tracking-[-0.025em] text-navy">
-                Request a complimentary sample scan on one anonymized award.
+              <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-navy">
+                Send one anonymized award.
               </h2>
               <p className="mt-4 text-[14px] leading-relaxed text-slate">
-                We return an exception register, citation-locked finding cards, and a remediation outline within 24 hours so your team can review output quality before fieldwork.
+                We return an exception register, verbatim NOA citations, and a remediation outline within 24 hours.
               </p>
 
               <dl className="mt-8 space-y-4 border-t border-border pt-6 text-[13px]">

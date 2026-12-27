@@ -36,7 +36,7 @@ function getButtonClasses({
   className,
 }: SharedStyleProps) {
   return cn(
-    "btn-press inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-[2px] font-mono font-medium tracking-[0.02em] disabled:cursor-not-allowed disabled:opacity-55",
+    "btn-press inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-none font-mono font-medium tracking-[0.01em] disabled:cursor-not-allowed disabled:opacity-55",
     variantStyles[variant],
     sizeStyles[size],
     className

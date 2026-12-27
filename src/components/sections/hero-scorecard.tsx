@@ -2,12 +2,11 @@
 
 import * as React from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { ArrowRight, CheckCircle2, AlertTriangle } from "lucide-react";
 
 /**
- * Product-artifact hero replacing generic stock hallway photography.
- * Visually links a highlighted Notice of Award PDF clause directly to a
- * flagged General Ledger row and its deterministic Python rule evaluation.
+ * Forensic string-and-pins artifact board:
+ * Connects a verbatim Notice of Award PDF clause with a tensioned cobalt
+ * citation thread directly to its flagged General Ledger row and Python rule.
  */
 export function HeroScorecard() {
   const wrapRef = React.useRef<HTMLDivElement>(null);
@@ -17,10 +16,10 @@ export function HeroScorecard() {
   const springX = useSpring(mouseX, { stiffness: 150, damping: 24, mass: 0.4 });
   const springY = useSpring(mouseY, { stiffness: 150, damping: 24, mass: 0.4 });
 
-  const topCardX = useTransform(springX, [-0.5, 0.5], [-6, 6]);
-  const topCardY = useTransform(springY, [-0.5, 0.5], [-5, 5]);
-  const bottomCardX = useTransform(springX, [-0.5, 0.5], [6, -6]);
-  const bottomCardY = useTransform(springY, [-0.5, 0.5], [5, -5]);
+  const noaX = useTransform(springX, [-0.5, 0.5], [-8, 8]);
+  const noaY = useTransform(springY, [-0.5, 0.5], [-6, 6]);
+  const glX = useTransform(springX, [-0.5, 0.5], [7, -7]);
+  const glY = useTransform(springY, [-0.5, 0.5], [5, -5]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse" || !wrapRef.current) return;
@@ -39,43 +38,69 @@ export function HeroScorecard() {
       ref={wrapRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="space-y-3"
+      className="relative"
     >
-      {/* Side-by-side Source Clause -> Flagged GL Row */}
-      <motion.div
-        style={{ x: topCardX, y: topCardY }}
-        className="grid gap-3 sm:grid-cols-2"
+      {/* Tensioned cobalt string & pin connecting NOA quote -> GL row -> Rule output */}
+      <svg
+        viewBox="0 0 680 390"
+        fill="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 hidden h-full w-full lg:block"
       >
-        {/* Left Artifact: Notice of Award PDF excerpt */}
-        <div className="rounded-[2px] border border-border-strong bg-surface p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
+        <path
+          d="M 278 136 C 325 138, 345 110, 392 146"
+          stroke="#2563EB"
+          strokeWidth="2"
+        />
+        <path
+          d="M 526 228 C 510 264, 480 270, 444 282"
+          stroke="#991B1B"
+          strokeWidth="1.75"
+          strokeDasharray="5 4"
+        />
+        {/* Index pins */}
+        <circle cx="278" cy="136" r="5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="392" cy="146" r="5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="526" cy="228" r="4.5" fill="#991B1B" stroke="#FFFFFF" strokeWidth="1.5" />
+      </svg>
+
+      <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
+        {/* Left pinned paper: Notice of Award PDF excerpt */}
+        <motion.div
+          style={{ x: noaX, y: noaY }}
+          className="relative z-10 border border-border-strong bg-surface p-5 shadow-[0_18px_40px_-24px_rgba(11,19,32,0.28)] lg:col-span-6 lg:-rotate-[1deg]"
+        >
+          <div className="flex items-baseline justify-between gap-2 border-b border-navy/15 pb-2.5">
             <span className="font-mono text-[11px] font-medium text-navy">
               NOA_HHS_93XXX.pdf
             </span>
             <span className="font-mono text-[10px] text-muted">p. 7, Term 14(b)</span>
           </div>
-          <p className="mt-3 text-[12px] leading-[1.6] text-slate">
-            All tangible personal property with a useful life exceeding one year and{" "}
-            <mark className="rounded-[1px] bg-caution-bg px-1 py-0.5 text-navy ring-1 ring-caution-border">
-              per-unit acquisition cost &ge; $10,000
+          <p className="mt-3.5 text-[13px] leading-[1.6] text-slate">
+            Tangible personal property with a useful life exceeding one year and{" "}
+            <mark className="bg-cobalt-soft px-1 py-0.5 text-navy underline decoration-cobalt decoration-2 underline-offset-2">
+              per-unit cost &ge; $10,000
             </mark>{" "}
-            must be capitalized and pre-approved under the Equipment line.
+            must be capitalized and pre-approved under Equipment.
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-verified">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            Citation locked verbatim
-          </p>
-        </div>
+          <div className="mt-4 flex items-center justify-between text-[11px]">
+            <span className="font-mono font-medium text-cobalt">Quoted verbatim</span>
+            <span className="font-mono text-muted">Locked</span>
+          </div>
+        </motion.div>
 
-        {/* Right Artifact: Matched General Ledger CSV Row */}
-        <div className="rounded-[2px] border border-border-strong bg-surface p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2 border-b border-border pb-2.5">
+        {/* Right pinned slip: Offset slightly lower for forensic asymmetry */}
+        <motion.div
+          style={{ x: glX, y: glY }}
+          className="relative z-10 border border-border-strong bg-surface p-5 shadow-[0_22px_44px_-24px_rgba(11,19,32,0.3)] lg:col-span-6 lg:mt-10 lg:rotate-[0.9deg]"
+        >
+          <div className="flex items-baseline justify-between gap-2 border-b border-navy/15 pb-2.5">
             <span className="font-mono text-[11px] font-medium text-navy">
               GL_Export_FY26.csv
             </span>
             <span className="font-mono text-[10px] text-muted">Row 2,148</span>
           </div>
-          <dl className="mt-3 space-y-1.5 font-mono text-[11px]">
+          <dl className="mt-3.5 space-y-1.5 font-mono text-[11.5px]">
             <div className="flex justify-between gap-2">
               <dt className="text-muted">Txn ID</dt>
               <dd className="text-navy">GL-2026-08419</dd>
@@ -93,42 +118,33 @@ export function HeroScorecard() {
               <dd className="truncate text-slate">Lab Spectrometer</dd>
             </div>
           </dl>
-          <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-exception">
-            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-            Misclassified in Supplies
-          </p>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
 
-      {/* Bottom Artifact: Deterministic Python Rule Evaluation */}
-      <motion.div
-        style={{ x: bottomCardX, y: bottomCardY }}
-        className="rounded-[2px] bg-navy p-4 text-slate-200 sm:p-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2.5 font-mono text-[11px]">
-          <span className="text-slate-300">rule_equipment_threshold.py</span>
-          <span className="font-medium text-red-300">EXCEPTION · 2 CFR §200.313</span>
+      {/* Bottom dark carbon Python check output with angled forensic ink stamp */}
+      <div className="relative z-10 mt-5 border-l-4 border-cobalt bg-navy px-5 py-4 text-slate-200 sm:px-6 sm:py-5 lg:ml-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-3">
+          <span className="font-mono text-[11.5px] text-slate-300">
+            rule_equipment_threshold.py
+          </span>
+          <span className="stamp-mark text-red-400">EXCEPTION · §200.313</span>
         </div>
-        <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div className="space-y-1 font-mono text-[11.5px] leading-relaxed">
             <p className="text-slate-300">
-              unit_cost(<span className="text-surface">12400.00</span>) &gt;= threshold(
-              <span className="text-surface">10000.00</span>) and acct =={" "}
+              unit_cost(<span className="text-surface">12400</span>) &ge; threshold(
+              <span className="text-surface">10000</span>) and acct =={" "}
               <span className="text-amber-200">&quot;Supplies&quot;</span>
             </p>
-            <p className="inline-flex items-center gap-1.5 text-emerald-300">
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            <p className="text-emerald-300">
               Draft JE: Dr 1640 Fixed Asset / Cr 5410 Fed Supplies
             </p>
           </div>
-          <div className="shrink-0 sm:text-right">
-            <p className="font-mono text-[10px] text-slate-400">Questioned cost</p>
-            <p className="font-mono text-[18px] font-semibold text-surface font-tabular">
-              $12,400.00
-            </p>
-          </div>
+          <p className="shrink-0 font-mono text-[22px] font-semibold text-surface font-tabular">
+            $12,400
+          </p>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

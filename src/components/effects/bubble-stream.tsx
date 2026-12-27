@@ -21,9 +21,9 @@ interface BubbleStreamCanvasProps {
 }
 
 const COLOR_MAP: Record<Bubble["tint"], { fill: string; stroke: string }> = {
-  navy: { fill: "rgba(17, 24, 39, 0.2)", stroke: "rgba(17, 24, 39, 0.44)" },
-  slate: { fill: "rgba(82, 88, 102, 0.22)", stroke: "rgba(82, 88, 102, 0.42)" },
-  sand: { fill: "rgba(180, 165, 145, 0.3)", stroke: "rgba(130, 116, 98, 0.48)" },
+  navy: { fill: "rgba(11, 19, 32, 0.2)", stroke: "rgba(11, 19, 32, 0.44)" },
+  slate: { fill: "rgba(37, 99, 235, 0.22)", stroke: "rgba(37, 99, 235, 0.48)" },
+  sand: { fill: "rgba(166, 154, 134, 0.28)", stroke: "rgba(122, 110, 92, 0.44)" },
   verified: { fill: "rgba(20, 83, 45, 0.22)", stroke: "rgba(20, 83, 45, 0.48)" },
 };
 
